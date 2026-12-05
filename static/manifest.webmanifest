@@ -1,0 +1,12 @@
+{
+  "name": "UseFirst for Kitchens",
+  "short_name": "UseFirst",
+  "description": "End-of-shift surplus planner for restaurants: serve, donate, freeze or bin.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b4a2c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

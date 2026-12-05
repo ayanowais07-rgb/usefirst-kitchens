@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UseFirst for Kitchens – Project Summary</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.3pt/1.42 "Segoe UI", system-ui, Arial, sans-serif; color: #1b2420; margin: 0; }
+  h1 { font-size: 26pt; color: #1e7a46; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: 13.5pt; color: #1e7a46; margin: 12px 0 5px; padding-bottom: 2px; border-bottom: 2px solid #e6f4ec; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 10px 0 4px; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .hero { background: #1e7a46; color: #fff; border-radius: 10px; padding: 16px 18px; }
+  .hero h1 { color: #fff; }
+  .hero .tag { font-size: 13pt; margin: 2px 0 8px; opacity: .95; }
+  .hero .ev { font-size: 9pt; opacity: .85; }
+  .glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 4px; }
+  .glance div { background: #e6f4ec; border-radius: 8px; padding: 8px 10px; font-size: 9pt; }
+  .glance b { display: block; color: #145a33; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 9.5pt; }
+  tr { break-inside: avoid; }
+  .flow, .glance, .callout { break-inside: avoid; }
+  th, td { border: 1px solid #dbe5df; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #e6f4ec; }
+  .callout { border-left: 4px solid #a85d00; background: #fff6e6; padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+  .callout.green { border-color: #1e7a46; background: #eef8f2; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 8px 0; font-size: 9pt; }
+  .flow .box { flex: 1; border: 1.5px solid #1e7a46; border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .flow .box.ai { border-color: #1a5fb4; background: #e8f0fb; }
+  .flow .box.rule { background: #e6f4ec; }
+  .flow .arrow { align-self: center; color: #5d6b64; font-weight: 700; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .muted { color: #5d6b64; font-size: 9pt; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f2f5f3; padding: 0 3px; border-radius: 3px; }
+  .sources { font-size: 8.5pt; color: #5d6b64; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>UseFirst for Kitchens</h1>
+  <div class="tag">Close every shift with less food in the bin. An end-of-shift surplus planner for restaurants, cafés, caterers, hotel buffets and campus cafeterias.</div>
+  <div class="ev">Project summary · GDG Kolachi Road to DevFest Karachi 2026 Students Buildathon · 5 December 2026 · Domain: Sustainability and Food Security (SDG 2 and SDG 12.3)</div>
+</div>
+
+<div class="glance">
+  <div><b>Who</b>Restaurants, dhabas, caterers, hotel buffets, campus and office cafeterias</div>
+  <div><b>What</b>Log leftovers at close → a ticket per item: serve, donate, freeze or bin, with a serve-by time and weight in kg</div>
+  <div><b>Google AI</b>Gemini on Vertex AI reads stock lists and prep-board photos, and plans specials</div>
+  <div><b>Trust</b>Plain, tested rules make every food-safety call. AI never does.</div>
+</div>
+
+<h2>1. The problem</h2>
+<p>Commercial kitchens throw away good food every night. They over-prep, lose track of what has been in hot holding or the walk-in for how long, and at closing time nobody has a quick, consistent way to decide what can still be served tomorrow, what can be donated tonight, and what must go.</p>
+<ul>
+  <li><b>It is big:</b> the world wasted about <b>1.05 billion tonnes</b> of food in 2022, and <b>28% of it, about 290 million tonnes, came from food service</b>: restaurants, canteens and hotels (UNEP Food Waste Index Report 2024).</li>
+  <li><b>It costs money:</b> every binned kilo is food the business already paid to buy, prep and cook, on thin margins and with high food prices.</li>
+  <li><b>It is a missed chance to feed people:</b> surplus that is still inside safe limits could reach food banks and NGOs, but only if someone decides in time and makes the call.</li>
+  <li><b>It is a stated goal:</b> UN SDG target 12.3 asks the world to halve food waste by 2030.</li>
+</ul>
+
+<h2>2. The solution</h2>
+<p><b>UseFirst for Kitchens</b> is a one-page web app for the kitchen phone or the till. At the end of a shift, staff type what is left (for example "6 kg chicken biryani, 40 naan, 12 portions daal") or photograph the prep board. For each item they confirm where it is held (chiller, hot holding, room temperature or freezer), and when it was made or opened. UseFirst then prints a ticket for every item with a clear call, a serve-by time and its weight in kg, shows how much can go to people free of charge, and gives the owner a weekly waste report.</p>
+<div class="callout"><b>Our design rule: AI reads the stock, rules make the call.</b> Gemini turns messy lists and photos into clean items with quantities, and suggests specials. Every serve / donate / freeze / bin decision comes from plain, tested code based on time, holding place and labels. UseFirst never judges freshness from a photo and never says food is "safe".</div>
+
+<h2>3. How it works</h2>
+<div class="flow">
+  <div class="box"><b>1. Log</b><br>Type leftovers or photo the prep board</div><div class="arrow">→</div>
+  <div class="box ai"><b>Gemini</b><br>Items, quantities, units<br><span class="muted">(word list if offline)</span></div><div class="arrow">→</div>
+  <div class="box"><b>2. Check</b><br>Held in, made when, cost</div><div class="arrow">→</div>
+  <div class="box rule"><b>3. Rules engine</b><br>Serve now · Use next service · Donate · Freeze · Check · Bin</div><div class="arrow">→</div>
+  <div class="box ai"><b>Gemini</b><br>Specials and staff meals from use-first stock</div>
+</div>
+<table>
+  <tr><th style="width:13%">Step</th><th style="width:40%">What the staff do</th><th>What the app does</th></tr>
+  <tr><td>1. Log</td><td>Type what is left with amounts, photograph the prep board, or press <b>Load example</b>.</td><td>Gemini reads items, quantities and units (kg, portions, pieces). Offline, a built-in parser handles "6 kg biryani, 40 naan" and a list of Pakistani dishes.</td></tr>
+  <tr><td>2. Check</td><td>Confirm holding place, time since made or opened, label, amount and cost per unit. Switch on <b>Hot kitchen</b> above about 32 °C.</td><td>Keeps one editable list. Times are stored as real clock times, so they stay correct through the night.</td></tr>
+  <tr><td>3. Act</td><td>Read the tickets. Use specials, request a donation pickup, set reminders, then tap <b>Served</b>, <b>Donated</b> or <b>Binned</b>.</td><td>Sorts tickets by urgency and deadline, totals the kg to act on, the kg that can be given away free and meals that can still be saved, and builds the weekly report.</td></tr>
+</table>
+
+<h2>4. What is built and working</h2>
+<div class="two">
+<ul>
+  <li><b>Shift planner:</b> live ticket rail; every change re-plans instantly.</li>
+  <li><b>Serve-by time</b> on each ticket for hot holding, room temperature and the chiller.</li>
+  <li><b>Food and meals:</b> kg of food to act on now, kg that can go to people free of charge, and meals that can still be saved (estimate).</li>
+  <li><b>Specials and staff meals:</b> Gemini suggestions sized to the quantities left (offline list as fallback).</li>
+  <li><b>Donation pickup request:</b> a WhatsApp message to the kitchen's partner NGO listing only ready-to-eat food inside its limits; the manager reviews and sends it.</li>
+  <li><b>Three agents:</b> Shift Close, Donation (finds real food banks and NGOs nearby with Google Search) and Prep Planner. Gemini picks which tool to run next; the tools are the tested rules.</li>
+</ul>
+<ul>
+  <li><b>Shift log:</b> Served / Donated / Binned buttons with undo.</li>
+  <li><b>Weekly owner report:</b> value saved vs binned, meals donated, waste rate, a 7-day chart, most-binned items and "prep less" tips.</li>
+  <li><b>Reminders</b> before each serve-by time, as calendar alerts on the kitchen phone.</li>
+  <li><b>Copy</b> shift and weekly reports for the owner's WhatsApp group.</li>
+  <li><b>Installable and offline;</b> the rules also run in the browser.</li>
+  <li><b>Optional sign-in</b> (email or Google, with Supabase) backs up stock and the log across kitchen phones; each kitchen sees only its own data.</li>
+  <li><b>About page</b> and smooth motion (reduced for users who ask for it).</li>
+  <li><b>24 automated tests</b>, Dockerfile, one-command Cloud Run deploy, Netlify-ready static copy.</li>
+</ul>
+</div>
+
+<h2>5. The rules behind each ticket</h2>
+<p>Checked in this order; the first rule that matches wins. Limits are cautious demo values, to be checked against the FDA Food Code, USDA guidance and Sindh Food Authority rules before real use.</p>
+<table>
+  <tr><th>Situation</th><th style="width:30%">Call</th></tr>
+  <tr><td>Looks, smells or tastes off</td><td>Do not serve or donate</td></tr>
+  <tr><td>Use-by date passed</td><td>Do not serve or donate</td></tr>
+  <tr><td>Cooked food, cut fruit, dairy, eggs or raw meat at room temperature over 2 hours (1 hour in a hot kitchen)</td><td>Do not serve or donate</td></tr>
+  <tr><td>In hot holding over 4 hours</td><td>Do not serve or donate</td></tr>
+  <tr><td>In the chiller past its limit: cooked dishes and cut fruit 3 days, raw meat 2, dairy 5</td><td>Do not serve or donate</td></tr>
+  <tr><td>In the freezer</td><td>Keep frozen (first-in, first-out)</td></tr>
+  <tr><td>Best-before date passed</td><td>Check the label first; if unsure, bin it</td></tr>
+  <tr><td>In hot holding, under 4 hours</td><td>Serve now, with a serve-by time</td></tr>
+  <tr><td>Bread or baked goods</td><td>Donate today or freeze</td></tr>
+  <tr><td>Perishable food at room temperature, inside the limit</td><td>Serve now or chill</td></tr>
+  <tr><td>Used 65% or more of its chiller limit</td><td>Use today: special or staff meal</td></tr>
+  <tr><td>Everything else</td><td>Use next service, or donate fresh</td></tr>
+</table>
+
+<h2>6. How we use Google technology</h2>
+<table>
+  <tr><th style="width:22%">Part</th><th>Choice and why</th></tr>
+  <tr><td>AI model</td><td><b>Gemini</b> (default <code>gemini-2.5-flash</code>) on <b>Vertex AI</b> through the <b>Google Gen AI SDK</b>. Multimodal: reads typed stock lists and photos of prep boards or the walk-in, with quantities and units.</td></tr>
+  <tr><td>Structured output</td><td>JSON response mode, fixed food types and units, then server-side validation and clamping of every value. A 12-second time limit; after one failure the app switches to offline rules so service never waits.</td></tr>
+  <tr><td>Agents</td><td>Gemini <b>function calling</b>: each agent gets a goal and tools (plan shift, specials, donation draft, partner search, weekly waste, prep forecast) and decides the order, up to 6 steps. <b>Google Search grounding</b> finds real donation partners; each opens in <b>Google Maps</b>. Offline, the same tools run in a fixed order.</td></tr>
+  <tr><td>Build tool</td><td><b>Google Antigravity</b></td></tr>
+  <tr><td>Hosting</td><td><b>Google Cloud Run</b> from the included Dockerfile (gunicorn, non-root user, <code>/healthz</code>), deployed with <code>deploy.ps1</code>.</td></tr>
+  <tr><td>Backend / frontend</td><td>Python + Flask; one HTML page with no framework, installable as an app and usable offline.</td></tr>
+  <tr><td>Sign-in (optional)</td><td>Supabase Auth (email or Google) and one Postgres row per kitchen, protected by Row Level Security.</td></tr>
+</table>
+<div class="callout green"><b>Responsible AI by design.</b> Gemini does what it is good at (reading messy kitchen input, creative specials) and is kept away from food-safety decisions. Binned items are never sent to the model, never counted as saved, and never offered for donation; raw meat is never offered for donation.</div>
+
+<h2>7. Safety, honesty and security</h2>
+<div class="two">
+<div>
+<h3>Safety and honesty</h3>
+<ul>
+  <li>Never says food is "safe". It says: follow the holding time and labels, and if unsure, do not serve or donate.</li>
+  <li>Uses the 2-hour room-temperature rule (1 hour above about 32 °C) and "when in doubt, throw it out".</li>
+  <li>Meals saved is always labelled as an estimate (about 400 g a meal).</li>
+  <li>Donation requests are human-approved: the app drafts the message, the manager sends it.</li>
+</ul>
+</div>
+<div>
+<h3>Security in the code</h3>
+<ul>
+  <li>No keys or passwords in the code; credentials come from the environment.</li>
+  <li>Photos checked by real file signature and size, never stored.</li>
+  <li>All AI output validated: fixed categories and units, short names, capped amounts and prices.</li>
+  <li>All text shown safely, so pasted code cannot run; strict security headers; debug mode off.</li>
+</ul>
+</div>
+</div>
+
+<h2>8. Impact and how we will measure it</h2>
+<ul>
+  <li><b>Built into the product:</b> every logged item records its amount and weight, so the weekly report measures kg given away free, kg served, kg binned, free meals donated and the waste rate per kitchen.</li>
+  <li><b>Pilot:</b> three Karachi kitchens (one restaurant, one campus cafeteria, one caterer) for four weeks. Week 1 is the baseline. Targets: 25% less food binned (kg) and at least one donation pickup a week per kitchen.</li>
+  <li><b>Business case:</b> a kitchen that bins 10 kg of food a night throws away over 3,500 kg a year, about 9,000 meals; the "prep less" tips go straight at the biggest items, and surplus goes to people free of charge.</li>
+</ul>
+
+<h2>9. Two-minute demo script</h2>
+<table>
+  <tr><th style="width:14%">Time</th><th>Say / do</th></tr>
+  <tr><td>0:00–0:20</td><td><b>Problem.</b> "28% of the world's wasted food comes from restaurants, canteens and hotels. At closing time nobody knows what can still be served or donated."</td></tr>
+  <tr><td>0:20–0:50</td><td><b>Live:</b> photograph a prep board, or type "6 kg biryani, 40 naan, 12 portions daal". Gemini lists the items with amounts. Fix one to show staff stay in control.</td></tr>
+  <tr><td>0:50–1:20</td><td>Point at the tickets: biryani in hot holding gets "Serve now, by 9:30 pm"; the fruit chaat left out is "Do not serve". Turn on <b>Hot kitchen</b> and watch a ticket change. Point at the kg to act on and the kg that can go to people free.</td></tr>
+  <tr><td>1:20–1:40</td><td>Run the <b>Shift Close Agent</b>: watch it call the rules, plan specials and draft the donation request, then read its brief. Tap <b>Donated</b> on one item.</td></tr>
+  <tr><td>1:40–2:00</td><td>Scroll to the <b>weekly report</b>: "16 kg given away free, 14 kg binned, and naan binned 3 times: prep 25% less." Close: "AI reads, rules decide, surplus feeds people for free."</td></tr>
+</table>
+
+<h2>10. Run it</h2>
+<ol>
+  <li>Sign in yourself: <code>gcloud auth application-default login</code>, then <code>gcloud config set project gdp-event-nvxamk</code>.</li>
+  <li>Set <code>GOOGLE_GENAI_USE_VERTEXAI=true</code>, <code>GOOGLE_CLOUD_PROJECT=gdp-event-nvxamk</code>, <code>GOOGLE_CLOUD_LOCATION=global</code>. If the model is not found, set <code>GEMINI_MODEL</code> to the name the workshop gives.</li>
+  <li><code>pip install -r requirements.txt</code>, then <code>python app.py</code>, and open <code>http://localhost:8080</code>.</li>
+  <li>Tests: <code>python -m pytest -q</code>. Public link (if allowed): <code>./deploy.ps1</code>.</li>
+</ol>
+
+<h2>11. Honest limits</h2>
+<ul>
+  <li>Rules, parsers, fallbacks, API, page, offline mode, weekly report and the AI-failure path were tested (15 automated tests plus browser runs). The live Gemini calls (including the agents' function calling and Search grounding), Supabase sign-in and the Cloud Run deploy need real accounts and were not tested before the event; the agent loop was tested with a stand-in for Gemini.</li>
+  <li>It does not replace a HACCP plan or a food safety officer; it makes the closing decision faster and more consistent.</li>
+  <li>Time limits are cautious demo values until checked with the Sindh Food Authority and the FDA Food Code.</li>
+  <li>Stock and logs are stored on one device for now; the weekly report shows a sample week until real items are logged.</li>
+</ul>
+
+<h2>12. Next steps</h2>
+<ul>
+  <li>Check every limit with the Sindh Food Authority and a working chef; add a temperature log for hot holding.</li>
+  <li>Multi-device kitchens: sync logs across staff phones with Firebase, and an owner dashboard across branches.</li>
+  <li>Push notifications for serve-by times through Firebase Cloud Messaging.</li>
+  <li>A partner directory and pickup tracking with food banks and NGOs, always with a manager approving each request.</li>
+  <li>Urdu and Roman Urdu interface for kitchen staff, and Gemini prep forecasts from the waste history.</li>
+</ul>
+
+<h2>13. Google Form answers (ready to paste)</h2>
+<table>
+  <tr><th style="width:20%">Field</th><th>Answer</th></tr>
+  <tr><td>Domain</td><td>Sustainability and Food Security</td></tr>
+  <tr><td>Problem Statement</td><td>Restaurants, caterers, hotel buffets and campus cafeterias bin good food every night because they over-prep and have no quick way at closing time to decide what can still be served, donated or frozen. Food service causes about 28% of global food waste (UNEP 2024), wasting money and meals that could feed people.</td></tr>
+  <tr><td>Solution</td><td>UseFirst for Kitchens is a one-page web app for the end of every shift. Staff type or photograph what is left; Gemini on Vertex AI reads the items and amounts. Plain, tested food-safety rules give every item a ticket (serve now, use next service, donate, freeze, check or bin) with a serve-by time and its weight in kg. Three Gemini agents (close-out, donation, prep planning) call those rules as tools: they suggest specials, find real food banks nearby with Google Search, draft a donation pickup request for the manager to send, and give owners a weekly report of food given away free (kg and meals) vs binned, with "prep less" tips. It works offline and never claims food is safe.</td></tr>
+  <tr><td>Team Number / Names</td><td><i>Add your team number and members.</i></td></tr>
+</table>
+
+<p class="sources"><b>Sources:</b> UNEP Food Waste Index Report 2024; UN SDG target 12.3; FDA Food Code; USDA FSIS "Danger Zone" guidance; Sindh Food Authority.</p>
+</body>
+</html>
